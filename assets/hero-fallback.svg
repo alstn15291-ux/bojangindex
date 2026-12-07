@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540">
+  <path d="M85 449c53-33 383-39 437 7 32 28-97 59-243 57-100-1-226-28-194-64Z" fill="#86ab84" opacity=".29"/>
+  <g transform="rotate(12 341 274)">
+    <rect x="240" y="78" width="203" height="329" rx="31" fill="#1e593f" stroke="#0e3d2c" stroke-width="3"/>
+    <rect x="252" y="68" width="203" height="329" rx="31" fill="#75ad79" stroke="#0e3d2c" stroke-width="3"/>
+    <path fill="#f5db74" d="M382 66v-25q0-12 12-12h33q12 0 12 12v25Z" stroke="#355632" stroke-width="3"/>
+    <path d="M287 127h110m-110 18h71" stroke="#2b6a4b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-12 286 276)">
+    <rect x="171" y="105" width="246" height="328" rx="34" fill="#a0af84" stroke="#486951" stroke-width="3"/>
+    <rect x="160" y="94" width="247" height="328" rx="33" fill="#faf5e6" stroke="#49654a" stroke-width="3"/>
+    <path d="M197 154h160m-160 20h119" stroke="#32624e" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="212" cy="226" r="15" fill="#d9eab8" stroke="#4a805e" stroke-width="2"/>
+    <circle cx="212" cy="277" r="15" fill="#f3dfa0" stroke="#7c763b" stroke-width="2"/>
+    <circle cx="212" cy="328" r="15" fill="#d9eab8" stroke="#4a805e" stroke-width="2"/>
+    <path d="m206 225 4 4 7-8m-11 57 4 4 7-8m-11 55 4 4 7-8" fill="none" stroke="#315841" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M245 222h120m-120 10h80m-80 41h119m-119 10h83m-83 41h117m-117 10h82" stroke="#a7b194" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-19 392 391)">
+    <rect x="376" y="391" width="35" height="107" rx="13" fill="#124532" stroke="#0f3928" stroke-width="4"/>
+    <circle cx="393" cy="346" r="78" fill="#c8e1bd" stroke="#134d36" stroke-width="12"/>
+    <circle cx="393" cy="346" r="60" fill="#f1f3df" stroke="#719575" stroke-width="3"/>
+    <path d="M357 332a39 39 0 0 1 30-30" fill="none" stroke="#fffdf4" stroke-width="6" stroke-linecap="round"/>
+    <path d="m369 347 15 15 33-36" fill="none" stroke="#225a3e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
