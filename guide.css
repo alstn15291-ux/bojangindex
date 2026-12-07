@@ -41,3 +41,18 @@
 .article-section p+p {margin-top:1em}
 .article-section p+blockquote,.article-section blockquote+p {margin-top:1.05em}
 .article-body .article-section + .article-section {margin-top:0}
+
+/* Guide pages share the homepage's forest-black background. */
+html:has(.article-page) {background:#0b1a15}
+.article-page {background:#0b1a15;color:#f4f3e9;color-scheme:dark}
+.article-page .site-header {background:#0b1a15}
+.article-page .article-head,.article-page .article-section,.article-page .site-footer {border-color:#344a3d}
+.article-page .article-head h1,.article-page .article-section h2 {color:#f4f3e9}
+.article-page .article-head .eyebrow,.article-page .article-callout strong {color:#edda95}
+.article-page .article-lead,.article-page .article-section p,.article-page .article-figure figcaption,.article-page .site-footer {color:#c5d6cb}
+.article-page .article-figure,.article-page .article-callout {background:#162a22;border-color:#3b5a4a}
+.article-page .article-callout p {color:#f4f3e9}
+.article-page .article-section blockquote {background:#262d1f;color:#efebda;border-inline-start-color:#e9cd79}
+.article-page .article-sources a,.article-page .article-next a,.article-page .site-footer a {color:#edda95}
+.article-page .text-link .icon {filter:brightness(0) invert(.91)}
+.article-page :focus-visible {outline-color:#edda95}
