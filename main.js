@@ -58,167 +58,115 @@
     addEventListener('resize', scheduleDepth, {passive:true});
     reduced.addEventListener?.('change', scheduleDepth);
     setDepth();
+    if ('IntersectionObserver' in window) {
+      const artwork = hero.querySelector('.hero-visual');
+      if (artwork) new IntersectionObserver(([entry]) => {
+        hero.classList.toggle('circuit-idle', !entry.isIntersecting);
+      }, {threshold:0}).observe(artwork);
+    }
   }
 
   const deck = document.getElementById('reading-deck');
   if (!deck) return;
   const area = deck.closest('.reading-body');
   const controls = area.querySelector('.deck-controls');
-  const prev = controls.querySelector('[data-prev]');
-  const next = controls.querySelector('[data-next]');
-  const rotation = controls.querySelector('[data-rotate]');
+  const dots = area.querySelector('.deck-dots');
+  const pause = controls.querySelector('[data-rotate]');
   const cards = [...deck.children];
-  const period = 4500;
+  const total = cards.length;
+  if (total < 2) return;
 
-  let wantsAutoplay = true;
-  let onScreen = false;
-  let over = false;
-  let tracking = null;
-  let mouseDrag = null;
+  let active = 0;
   let timer = null;
-
-  const maximum = () => Math.max(0, deck.scrollWidth - deck.clientWidth);
-  const attribute = (element, name, value) => {
-    if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+  let playing = true;
+  let visible = false;
+  let gesture = null;
+  let lastDirection = 1;
+  const period = 4600;
+  const modulo = n => (n % total + total) % total;
+  const getSpot = i => {
+    if (i === active) return 'front';
+    if (i === modulo(active - 1)) return 'left';
+    if (i === modulo(active + 1)) return 'right';
+    return lastDirection > 0 ? 'far-left' : 'far-right';
   };
-  const update = () => {
-    const limit = maximum();
-    controls.hidden = limit < 3;
-    const marker = deck.scrollLeft + deck.clientWidth / 2;
-    const closest = cards.reduce((best, card) => {
-      const center = el => el.offsetLeft - cards[0].offsetLeft + el.offsetWidth / 2;
-      return Math.abs(center(card) - marker) < Math.abs(center(best) - marker) ? card : best;
+
+  const indicators = cards.map((card,i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', card.querySelector('h3').textContent);
+    dot.setAttribute('aria-controls', deck.id);
+    dot.addEventListener('click', () => go(i, modulo(i - active) <= total / 2 ? 1 : -1));
+    dots.append(dot);
+    return dot;
+  });
+  function draw() {
+    cards.forEach((card, i) => {
+      card.dataset.spot = getSpot(i);
+      indicators[i].setAttribute('aria-current', String(i === active));
     });
-    cards.forEach(card => card.classList.toggle('is-featured', card === closest));
-    attribute(prev, 'aria-disabled', String(deck.scrollLeft <= 3));
-    attribute(next, 'aria-disabled', String(deck.scrollLeft >= limit - 3));
-    const enabled = wantsAutoplay && !reduced.matches;
-    attribute(rotation, 'data-running', String(enabled));
-    attribute(rotation, 'aria-disabled', String(reduced.matches));
-    attribute(rotation, 'aria-label', reduced.matches ? '자동 넘김 꺼짐: 움직임 줄이기 설정' : enabled ? '자동 넘김 일시정지' : '자동 넘김 재생');
-  };
-  const offsets = () => [...new Set(cards.map(card => Math.min(card.offsetLeft - cards[0].offsetLeft, maximum())))];
-  const jump = (offset, instant = false) => deck.scrollTo({
-    left: Math.max(0, Math.min(offset, maximum())),
-    behavior: instant || reduced.matches ? 'auto' : 'smooth'
-  });
-  const move = (direction, loop = false) => {
-    const positions = offsets();
-    const left = deck.scrollLeft;
-    const offset = direction > 0 ? positions.find(x => x > left + 4) : positions.slice().reverse().find(x => x < left - 4);
-    if (loop && offset === undefined) jump(0);
-    else jump(offset ?? (direction > 0 ? maximum() : 0));
-  };
-  const focusWithin = () => {
-    const active = document.activeElement;
-    return area.contains(active) && (active === deck || active.matches(':focus-visible'));
-  };
-  const canRotate = () => wantsAutoplay && !reduced.matches && !document.hidden && onScreen && !over && tracking === null && !focusWithin() && maximum() > 3;
-  const reconcile = (restart = false) => {
-    if ((restart || !canRotate()) && timer !== null) {
-      clearTimeout(timer);
-      timer = null;
-    }
-    if (timer !== null || !canRotate()) return;
-    timer = setTimeout(() => {
-      timer = null;
-      if (canRotate()) move(1, true);
-      reconcile();
-    }, period);
-  };
-  const refresh = (restart = false) => { update(); reconcile(restart); };
-  const measureVisibility = () => {
-    const rect = deck.getBoundingClientRect();
-    return rect.height > 0 && Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0) >= rect.height * .45;
-  };
-  const handleViewport = () => {
-    onScreen = measureVisibility();
-    reconcile();
-  };
-  if ('IntersectionObserver' in window) {
-    const viewport = new IntersectionObserver(handleViewport, {threshold:[0,.45]});
-    viewport.observe(deck);
-  } else {
-    window.addEventListener('scroll', handleViewport, {passive:true});
+    pause.dataset.running = String(playing && !reduced.matches);
+    pause.setAttribute('aria-disabled', String(reduced.matches));
+    pause.setAttribute('aria-label', reduced.matches ? '자동 넘김 꺼짐: 움직임 줄이기 설정' : playing ? '자동 넘김 일시정지' : '자동 넘김 재생');
   }
-  handleViewport();
-  area.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'touch') { over = true; reconcile(); }
-  });
-  area.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'touch') { over = false; reconcile(); }
-  });
-  area.addEventListener('focusin', () => reconcile());
-  area.addEventListener('focusout', () => queueMicrotask(() => reconcile()));
-  area.addEventListener('keydown', () => requestAnimationFrame(() => reconcile(true)));
-  document.addEventListener('visibilitychange', () => reconcile(true));
-  reduced.addEventListener?.('change', () => refresh(true));
-
-  rotation.addEventListener('click', () => {
-    if (reduced.matches) return;
-    wantsAutoplay = !wantsAutoplay;
-    refresh(true);
-  });
-  prev.addEventListener('click', () => {
-    if (prev.getAttribute('aria-disabled') !== 'true') { move(-1); reconcile(true); }
-  });
-  next.addEventListener('click', () => {
-    if (next.getAttribute('aria-disabled') !== 'true') { move(1); reconcile(true); }
-  });
-  deck.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    const keys = { ArrowRight: () => move(1), ArrowLeft: () => move(-1), Home: () => jump(0), End: () => jump(maximum()) };
-    if (!Object.prototype.hasOwnProperty.call(keys, event.key)) return;
-    event.preventDefault();
-    keys[event.key]();
-    reconcile(true);
-  });
-  // Touch swipes and trackpad scrolling stay native. Mouse dragging avoids the text
-  // itself so headings and wording remain selectable.
-  deck.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    tracking = event.pointerId;
+  function go(index, dir) {
+    lastDirection = dir;
+    active = modulo(index);
+    draw();
     reconcile();
-    if (event.pointerType === 'mouse' && !event.target.closest('h3,p:not(.detail-label)')) {
-      mouseDrag = {id:event.pointerId, start:event.clientX, origin:deck.scrollLeft, started:false};
-    }
+  }
+  function focusedOnDeck() {
+    const f = document.activeElement;
+    return area.contains(f) && f.matches(':focus-visible');
+  }
+  function reconcile() {
+    clearTimeout(timer);
+    timer = null;
+    if (!visible || !playing || reduced.matches || document.hidden || gesture || focusedOnDeck()) return;
+    timer = setTimeout(() => { timer = null; go(active + 1, 1); }, period);
+  }
+  pause.addEventListener('click', () => {
+    if (reduced.matches) return;
+    playing = !playing;
+    draw();
+    reconcile();
   });
-  window.addEventListener('pointermove', event => {
-    if (!mouseDrag || event.pointerId !== mouseDrag.id) return;
-    const delta = mouseDrag.start - event.clientX;
-    if (!mouseDrag.started && Math.abs(delta) < 8) return;
-    if (!mouseDrag.started) {
-      mouseDrag.started = true;
-      deck.classList.add('is-dragging');
-      if (deck.setPointerCapture) {
-        try { deck.setPointerCapture(event.pointerId); } catch { /* The pointer may already have left. */ }
-      }
-    }
-    event.preventDefault();
-    deck.scrollLeft = mouseDrag.origin + delta;
+  controls.querySelector('[data-prev]').addEventListener('click', () => go(active - 1, -1));
+  controls.querySelector('[data-next]').addEventListener('click', () => go(active + 1, 1));
+  deck.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const choices = {ArrowRight:[active+1,1],ArrowLeft:[active-1,-1],Home:[0,-1],End:[total-1,1]};
+    if (!Object.hasOwn(choices,e.key)) return;
+    e.preventDefault();
+    go(...choices[e.key]);
   });
-  const finishPointer = event => {
-    if (event.pointerId !== tracking) return;
-    if (mouseDrag?.started) {
-      const position = deck.scrollLeft;
-      const nearest = offsets().reduce((best, value) => Math.abs(value-position) < Math.abs(best-position) ? value : best);
-      deck.classList.remove('is-dragging');
-      jump(nearest);
-    }
-    mouseDrag = null;
-    tracking = null;
-    reconcile(true);
+  deck.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    gesture = {id:e.pointerId, x:e.clientX, y:e.clientY};
+    reconcile();
+  });
+  const release = (e, cancelled = false) => {
+    if (!gesture || gesture.id !== e.pointerId) return;
+    const dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
+    gesture = null;
+    if (!cancelled && Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+      const direction = dx < 0 ? 1 : -1;
+      go(active + direction, direction);
+    } else reconcile();
   };
-  window.addEventListener('pointerup', finishPointer);
-  window.addEventListener('pointercancel', finishPointer);
-  window.addEventListener('blur', () => {
-    deck.classList.remove('is-dragging');
-    tracking = null;
-    mouseDrag = null;
-    reconcile(true);
-  });
-  deck.addEventListener('scroll', () => refresh(true), {passive:true});
-  window.addEventListener('resize', () => { handleViewport(); refresh(true); }, {passive:true});
-  if ('ResizeObserver' in window) new ResizeObserver(() => { handleViewport(); refresh(); }).observe(deck);
-  refresh();
+  addEventListener('pointerup', e => release(e));
+  addEventListener('pointercancel', e => release(e,true));
+  addEventListener('blur', () => { gesture = null; reconcile(); });
+  area.addEventListener('focusin',reconcile);
+  area.addEventListener('focusout',() => queueMicrotask(reconcile));
+  document.addEventListener('visibilitychange',reconcile);
+  reduced.addEventListener?.('change',() => { draw(); reconcile(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {visible = entry.isIntersecting && entry.intersectionRatio > .14;reconcile();}, {threshold:[0,.15]}).observe(deck);
+  } else { visible = true; }
+  draw();
+  deck.classList.add('is-orbit');
+  dots.hidden = false;
+  controls.hidden = false;
+  reconcile();
 })();
