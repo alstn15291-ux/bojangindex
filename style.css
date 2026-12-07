@@ -621,3 +621,10 @@ html:has(.index-home) {background:#0b1a15}
 }
 .carrier-window:focus-visible .carrier-track.is-running {animation-play-state:paused}
 .carrier-note strong {display:inline-block;margin-top:4px;font-size:clamp(1rem,1.5vw,1.2rem)}
+
+.carrier-window:has(.carrier-track.is-running) {padding-block:34px 20px}
+.carrier-track {position:relative;isolation:isolate}
+.carrier-track.is-running.is-offscreen,.carrier-window:focus-visible .carrier-track.is-running {animation-play-state:paused}
+.carrier-track.is-running li {transform-origin:center center;backface-visibility:hidden}
+.carrier-note strong {margin-bottom:5px}
+@media(max-width:720px){.carrier-window:has(.carrier-track.is-running){padding-block:31px 16px}}

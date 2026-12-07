@@ -72,11 +72,43 @@
     const track = carriers.querySelector('.carrier-track');
     if (list.children.length) {
       carriers.hidden = false;
-      let duplicate = null, enabled = false;
+      const viewport = carriers.querySelector('.carrier-window');
+      let duplicate = null, enabled = false, frame = 0, onScreen = !('IntersectionObserver' in window);
+      let tiles = [], half = 1, sizePx = 0;
+      let painted = new Set();
+      function resetTiles() {
+        for (const tile of painted) tile.style.transform = '';
+        painted.clear();
+      }
+      function paintArc() {
+        frame = 0;
+        if (!enabled || !onScreen || document.hidden || !tiles.length) return;
+        const offset = new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
+        const next = new Set();
+        for (const {el, center} of tiles) {
+          const middle = center + offset;
+          if (middle < -sizePx || middle > half * 2 + sizePx) continue;
+          const d = Math.max(-1.16, Math.min(1.16, (middle - half) / half));
+          const side = Math.abs(d);
+          const curve = Math.min(1, d*d);
+          const drift = d * curve * (half < 260 ? 13 : 24);
+          el.style.transform = `translate3d(${drift.toFixed(1)}px,${(-26 + curve*35).toFixed(1)}px,0) perspective(460px) rotateY(${(-d*31).toFixed(1)}deg) rotateZ(${(d*8).toFixed(1)}deg) scale(${(1.055-side*.18).toFixed(3)})`;
+          next.add(el);
+        }
+        for (const el of painted) if (!next.has(el)) el.style.transform = '';
+        painted = next;
+        frame = requestAnimationFrame(paintArc);
+      }
+      function reconcileArc() {
+        const run = enabled && onScreen && !document.hidden && 'DOMMatrixReadOnly' in window;
+        track.classList.toggle('is-offscreen', !onScreen);
+        if (!run) { if (frame) cancelAnimationFrame(frame); frame = 0; if (!enabled) resetTiles(); }
+        else if (!frame) frame = requestAnimationFrame(paintArc);
+      }
       const size = () => {
         const width = list.offsetWidth;
         track.style.setProperty('--carrier-duration', (width / 25.6).toFixed(2) + 's');
-        const next = !reduced.matches && list.scrollWidth > carriers.querySelector('.carrier-window').clientWidth + 2;
+        const next = !reduced.matches && list.scrollWidth > viewport.clientWidth + 2;
         if (enabled !== next) {
           enabled = next;
           if (enabled) {
@@ -90,7 +122,15 @@
           }
           track.classList.toggle('is-running',enabled);
         }
+        half = Math.max(1, viewport.clientWidth / 2);
+        sizePx = list.firstElementChild.offsetWidth;
+        tiles = [...track.querySelectorAll('li')].map(el => ({el, center:el.offsetLeft + el.offsetWidth/2}));
+        reconcileArc();
       };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; reconcileArc(); }).observe(viewport);
+      }
+      document.addEventListener('visibilitychange',reconcileArc);
       reduced.addEventListener?.('change',size);
       addEventListener('resize',size,{passive:true});
       addEventListener('load',size,{once:true});
