@@ -40,3 +40,8 @@ body {font-size:16px;line-height:1.72;letter-spacing:var(--body-track)}
   .index-home .bridge p {font-size:15px}
   .article-page .article-head h1,.after-page .after-copy h1 {font-size:clamp(30px,7.8vw,37px)}
 }
+.consult-cta-text {display:inline-grid;gap:3px;text-align:start;line-height:1.26}
+.consult-cta-text small {font-size:11px;font-weight:620;color:#504112;letter-spacing:-.01em;white-space:nowrap}
+.index-home .floating-channel .consult-cta-text {line-height:1.14}
+.index-home .contact h2 {word-break:keep-all}
+@media(max-width:370px){.consult-cta-text small{font-size:10px}}
