@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#bce3c1">
   <meta name="description" content="가입한 보험의 보장 범위, 보장 시작일, 진단비·수술비와 청구서류를 이해하기 쉽게 정리한 보장인덱스 가이드입니다.">
   <title>보장인덱스 | 내 보험, 어디까지 보장될까요?</title>
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./main.js" defer></script>
+  <link rel="icon" href="./assets/icons/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css?v=cinematic4">
+  <link rel="stylesheet" href="./guide.css?v=guide1">
+  <script src="./main.js?v=cinematic4" defer></script>
 </head>
-<body>
+<body class="index-home">
   <a class="skip" href="#content">본문 바로가기</a>
   <header class="site-header" id="top">
     <div class="wrap nav-bar">
@@ -18,7 +19,7 @@
       <nav aria-label="주 메뉴">
         <a href="#guide">보장 가이드</a>
         <a href="#before-claim">청구 전 확인</a>
-        <a class="nav-contact" href="#contact">문의 안내 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6m-8 0h8v8"/></svg></a>
+        <a class="nav-contact" href="#contact">문의 안내 <img class="icon" src="./assets/icons/arrow-outbound.png" alt="" width="24" height="24"></a>
       </nav>
     </div>
   </header>
@@ -26,103 +27,133 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow hero-in" style="--stagger:0"><span class="label-tab"></span> 내 보험을 읽는 순서</p>
-          <h1 id="hero-title" class="hero-in" style="--stagger:1">내 보험,<br>어디까지<br>보장될까요?</h1>
+          <p class="eyebrow hero-in" style="--stagger:0"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 내 보험을 읽는 순서</p>
+          <h1 id="hero-title" aria-label="내 보험, 어디까지 보장될까요?">
+            <span class="hero-line" style="--line-order:0" aria-hidden="true"><span>내 보험,</span></span>
+            <span class="hero-line" style="--line-order:1" aria-hidden="true"><span>어디까지</span></span>
+            <span class="hero-line" style="--line-order:2" aria-hidden="true"><span>보장될까요?</span></span>
+          </h1>
           <p class="hero-summary hero-in" style="--stagger:2">가입한 보험이 언제부터, 어디까지 보장하는지.<br class="on-wide"> 증권과 약관에서 확인할 곳부터 짚어드릴게요.</p>
           <div class="hero-actions hero-in" style="--stagger:3">
-            <a class="button button-dark" href="#guide">내 보험 읽는 법 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="button button-dark" href="#guide">내 보험 읽는 법 <img class="icon" src="./assets/icons/arrow-next-cream.png" alt="" width="24" height="24"></a>
           </div>
         </div>
         <div class="hero-visual hero-in" style="--stagger:2" aria-hidden="true">
+          <div class="hero-frame">
+            <div class="hero-frame-bar"><span class="hero-frame-mark"></span><span>BOJANG INDEX</span><span class="hero-frame-mode">보장 가이드</span></div>
+            <svg class="hero-circuit" viewBox="0 0 600 460" fill="none" preserveAspectRatio="none">
+              <path d="M0 321H87L133 275H258L305 228H392L432 188H600M0 370H114L158 326H282L325 283H600M0 134H122L169 181H257L305 229"/>
+              <path class="circuit-run" pathLength="100" d="M0 321H87L133 275H258L305 228H392L432 188H600"/>
+              <circle cx="87" cy="321" r="4"/><circle cx="305" cy="228" r="4"/><circle cx="432" cy="188" r="4"/>
+            </svg>
+          </div>
+          <div class="hero-sheet hero-sheet-back"></div>
+          <div class="hero-sheet hero-sheet-front"></div>
           <div class="hero-orbit hero-orbit-a"></div><div class="hero-orbit hero-orbit-b"></div>
           <div class="hero-orbit hero-orbit-c"></div>
-          <svg class="hero-spark hero-spark-a" viewBox="0 0 48 48"><path d="M24 0v48M0 24h48M7 7l34 34m0-34L7 41"/></svg>
-          <svg class="hero-spark hero-spark-b" viewBox="0 0 48 48"><path d="M24 0v48M0 24h48M7 7l34 34m0-34L7 41"/></svg>
+          <img class="hero-spark hero-spark-a" src="./assets/icons/hero-spark.png" alt="" width="34" height="34">
+          <img class="hero-spark hero-spark-b" src="./assets/icons/hero-spark.png" alt="" width="34" height="34">
           <div class="hero-artwork">
             <picture>
               <source srcset="./assets/hero.webp" type="image/webp">
               <img src="./assets/hero-fallback.svg" width="828" height="850" alt="" fetchpriority="high" decoding="async">
             </picture>
           </div>
-          <span class="hero-caption">보장 · 시작일 · 청구</span>
+          <span class="hero-caption">보험증권과 약관</span>
+          <span class="hero-chip hero-chip-a"><img src="./assets/icons/guide-coverage.png" alt="" width="24" height="24"> 보장 범위</span>
+          <span class="hero-chip hero-chip-b"><img src="./assets/icons/claim-calendar.png" alt="" width="24" height="24"> 보장 시작일</span>
         </div>
       </div>
     </section>
 
+    <nav class="wrap index-rail reveal" aria-label="페이지 바로가기">
+      <a href="#guide"><img src="./assets/icons/guide-coverage.png" alt="" width="28" height="28"><span>보장 읽기</span><img class="rail-arrow" src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></a>
+      <a href="#steps"><img src="./assets/icons/guide-claims.png" alt="" width="28" height="28"><span>청구 체크</span><img class="rail-arrow" src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></a>
+      <a href="#contact"><img src="./assets/icons/status-waiting.png" alt="" width="28" height="28"><span>문의 안내</span><img class="rail-arrow" src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></a>
+    </nav>
+
     <section class="guide wrap" id="guide" aria-labelledby="guide-title">
       <div class="section-intro reveal">
-        <p class="eyebrow"><span class="label-tab"></span> 보장 가이드</p>
+        <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 보장 가이드</p>
         <h2 id="guide-title">증권을 열면,<br>여기부터.</h2>
         <p>보험 이름이나 가입금액만 봐서는 보장 범위를 알기 어려워요. 내 증권에서 담보 이름을 찾고, 약관에서 그 담보의 지급 조건을 함께 확인해 보세요.</p>
-        <a class="text-link" href="#before-claim">청구 전 확인할 것 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+        <a class="text-link" href="#before-claim">청구 전 확인할 것 <img class="icon" src="./assets/icons/arrow-down.png" alt="" width="24" height="24"></a>
       </div>
       <div class="guide-cards">
-        <article class="topic-card reveal" style="--stagger:0">
-          <div class="topic-meta"><svg aria-hidden="true" viewBox="0 0 36 36" class="topic-icon"><rect x="7" y="8" width="19" height="22" rx="4"/><path d="M13 8v-3h16a3 3 0 0 1 3 3v17h-6M12 15h9m-9 5h9m-9 5h5"/></svg><span>보장 범위</span></div>
+        <a class="topic-card reveal" style="--stagger:0" href="./guides/scope/" aria-label="보장 범위 자세히 보기">
+          <div class="topic-meta"><img class="topic-icon" src="./assets/icons/guide-coverage.png" alt="" width="33" height="33"><span>보장 범위</span></div>
           <h3>어떤 경우에<br>보장되나요?</h3>
           <p>담보 이름이 비슷해도 약관에서 정한 보장 범위는 다를 수 있어요. 가입한 담보의 이름부터 확인하세요.</p>
-        </article>
-        <article class="topic-card topic-mint reveal" style="--stagger:1">
-          <div class="topic-meta"><svg aria-hidden="true" viewBox="0 0 36 36" class="topic-icon"><rect x="6" y="8" width="24" height="22" rx="5"/><path d="M6 15h24M12 5v6m12-6v6m-12 10 3 3 7-7"/></svg><span>시작일·제외 조건</span></div>
+          <span class="topic-read">설명 글 읽기 <img src="./assets/icons/arrow-next.png" width="16" height="16" alt=""></span>
+        </a>
+        <a class="topic-card topic-mint reveal" style="--stagger:1" href="./guides/start/" aria-label="보장 시작일 자세히 보기">
+          <div class="topic-meta"><img class="topic-icon" src="./assets/icons/guide-waiting.png" alt="" width="33" height="33"><span>시작일·제외 조건</span></div>
           <h3>언제부터<br>보장되나요?</h3>
           <p>담보마다 보장 시작일이 다를 수 있어요. 면책·감액 기간과 보장하지 않는 경우를 함께 확인하세요.</p>
-        </article>
-        <article class="topic-card topic-yellow reveal" style="--stagger:2">
-          <div class="topic-meta"><svg aria-hidden="true" viewBox="0 0 36 36" class="topic-icon"><path d="M11 6h12l5 5v18a2 2 0 0 1-2 2H11a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z"/><path d="M23 6v6h5m-16 8h4l2-4 3 8 2-4h3"/></svg><span>진단비·수술비</span></div>
+          <span class="topic-read">설명 글 읽기 <img src="./assets/icons/arrow-next.png" width="16" height="16" alt=""></span>
+        </a>
+        <a class="topic-card topic-yellow reveal" style="--stagger:2" href="./guides/diagnosis-surgery/" aria-label="진단비와 수술비 자세히 보기">
+          <div class="topic-meta"><img class="topic-icon" src="./assets/icons/guide-diagnosis.png" alt="" width="33" height="33"><span>진단비·수술비</span></div>
           <h3>진단과 수술,<br>무엇이 다른가요?</h3>
           <p>진단 확정과 약관이 정한 수술은 서로 다른 지급 조건이에요. 담보별 지급 사유를 따로 보세요.</p>
-        </article>
-        <article class="topic-card reveal" style="--stagger:3">
-          <div class="topic-meta"><svg aria-hidden="true" viewBox="0 0 36 36" class="topic-icon"><path d="M8 8h9l3 3h8a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z"/><path d="M12 21l4 4 8-8"/></svg><span>청구서류</span></div>
+          <span class="topic-read">설명 글 읽기 <img src="./assets/icons/arrow-next.png" width="16" height="16" alt=""></span>
+        </a>
+        <a class="topic-card reveal" style="--stagger:3" href="./guides/documents/" aria-label="청구서류 자세히 보기">
+          <div class="topic-meta"><img class="topic-icon" src="./assets/icons/guide-claims.png" alt="" width="33" height="33"><span>청구서류</span></div>
           <h3>어떤 서류를<br>준비하나요?</h3>
           <p>같은 진료라도 청구하는 담보에 따라 필요한 서류가 달라요. 병원에서 발급받기 전에 보험사 안내를 확인하세요.</p>
-        </article>
+          <span class="topic-read">설명 글 읽기 <img src="./assets/icons/arrow-next.png" width="16" height="16" alt=""></span>
+        </a>
       </div>
     </section>
 
     <section class="reading" id="before-claim" aria-labelledby="reading-title">
       <div class="wrap">
         <aside class="bridge reveal" aria-label="증권과 약관에서 확인할 것">
-          <div class="bridge-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4v40M4 24h40M10 10l28 28m0-28L10 38"/></svg></div>
+          <div class="bridge-emblem" aria-hidden="true"><img class="bridge-icon" src="./assets/icons/bridge-policy.png" alt="" width="40" height="40"></div>
           <p>보험증권에서는 <strong>가입한 담보</strong>를,<br>약관에서는 <strong>언제 지급되는지</strong>를 확인하세요.</p>
-          <a class="bridge-link" href="#steps" aria-label="청구 전 체크 카드 보기"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+          <a class="bridge-link" href="#steps" aria-label="청구 전 체크 카드 보기"><span>청구 체크 보기</span><img class="icon" src="./assets/icons/arrow-down-cream.png" alt="" width="24" height="24"></a>
         </aside>
         <div class="reading-intro reveal">
           <div>
-            <p class="eyebrow"><span class="label-tab"></span> 청구 전 확인</p>
+            <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 청구 전 확인</p>
             <h2 id="reading-title">청구 준비가 막막할 때.</h2>
           </div>
           <p>증권에서 담보를 찾는 것부터 서류를 발급받기까지, 필요한 곳만 골라 확인해 보세요.</p>
         </div>
-        <div class="reading-body reveal">
+        <div class="reading-body claim-stage reveal">
           <div class="deck-top" id="steps">
             <p id="deck-hint">카드를 옆으로 넘겨보세요.</p>
             <div class="deck-controls" hidden>
-              <button type="button" data-prev aria-controls="reading-deck" aria-label="이전 카드"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
-              <button type="button" data-next aria-controls="reading-deck" aria-label="다음 카드"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <button type="button" class="deck-rotation" data-rotate data-running="true" aria-label="자동 넘김 일시정지" aria-controls="reading-deck">
+                <img class="icon pause-icon" src="./assets/icons/pause.png" alt="" width="24" height="24">
+                <img class="icon play-icon" src="./assets/icons/play.png" alt="" width="24" height="24">
+              </button>
+              <button type="button" data-prev aria-controls="reading-deck" aria-label="이전 카드"><img class="icon" src="./assets/icons/arrow-previous.png" alt="" width="24" height="24"></button>
+              <button type="button" data-next aria-controls="reading-deck" aria-label="다음 카드"><img class="icon" src="./assets/icons/arrow-next.png" alt="" width="24" height="24"></button>
             </div>
           </div>
           <ul class="deck" id="reading-deck" tabindex="0" aria-label="청구 전 체크 카드" aria-describedby="deck-hint">
             <li class="detail-card detail-mint">
-              <p class="detail-label"><span class="mini-dot"></span> 보험증권</p>
+              <p class="detail-label"><span class="detail-icon-box"><img class="detail-icon" src="./assets/icons/claim-policy.png" alt="" width="24" height="24"></span>보험증권</p>
               <h3>가입한 담보 이름 찾기</h3>
               <p>증권의 ‘보장 내용’이나 ‘특약’에서 해당 진료와 관련된 담보 이름을 찾아두세요.</p>
               <span class="detail-tab" aria-hidden="true"></span>
             </li>
             <li class="detail-card detail-cream">
-              <p class="detail-label"><span class="mini-dot"></span> 약관</p>
+              <p class="detail-label"><span class="detail-icon-box"><img class="detail-icon" src="./assets/icons/claim-terms.png" alt="" width="24" height="24"></span>약관</p>
               <h3>지급 사유 확인하기</h3>
               <p>찾은 담보의 ‘보험금을 지급하는 사유’와 ‘지급하지 않는 사유’를 각각 확인하세요.</p>
               <span class="detail-tab" aria-hidden="true"></span>
             </li>
             <li class="detail-card detail-leaf">
-              <p class="detail-label"><span class="mini-dot"></span> 보장 기간</p>
+              <p class="detail-label"><span class="detail-icon-box"><img class="detail-icon" src="./assets/icons/claim-calendar.png" alt="" width="24" height="24"></span>보장 기간</p>
               <h3>진단일·수술일 맞춰 보기</h3>
               <p>담보에서 기준으로 삼는 날짜에 보장이 유효했는지, 면책이나 감액 기간에 해당하는지 살펴보세요.</p>
               <span class="detail-tab" aria-hidden="true"></span>
             </li>
             <li class="detail-card detail-paper">
-              <p class="detail-label"><span class="mini-dot"></span> 서류 준비</p>
+              <p class="detail-label"><span class="detail-icon-box"><img class="detail-icon" src="./assets/icons/claim-receipt.png" alt="" width="24" height="24"></span>서류 준비</p>
               <h3>발급 전에 서류 확인하기</h3>
               <p>보험사에 청구할 담보를 알려주고 어떤 서류와 기재 항목이 필요한지 먼저 확인하세요.</p>
               <span class="detail-tab" aria-hidden="true"></span>
@@ -136,13 +167,13 @@
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <div class="contact-box reveal">
         <div>
-          <p class="eyebrow"><span class="label-tab"></span> 문의 안내</p>
+          <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 문의 안내</p>
           <h2 id="contact-title">더 궁금한 점이 있나요?</h2>
           <p>이 홈페이지에서는 상담 신청이나 개인정보를 받지 않아요.</p>
         </div>
         <div class="contact-action">
-          <p class="contact-status"><span class="mini-dot"></span> 카카오톡 문의는 준비 중</p>
-          <a class="button button-yellow" href="#guide">보장 가이드 다시 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <p class="contact-status"><img class="status-icon" src="./assets/icons/status-waiting.png" alt="" width="12" height="12"> 보장인덱스 채널 소식 보기</p>
+          <a class="button button-yellow" href="https://pf.kakao.com/_vRCxmX" target="_blank" rel="noopener noreferrer">카카오톡 채널 보기 <img class="icon" src="./assets/icons/arrow-outbound.png" alt="" width="24" height="24"></a>
         </div>
       </div>
     </section>
@@ -150,7 +181,7 @@
   <footer class="wrap site-footer">
     <a class="brand" href="#top" aria-label="보장인덱스 맨 위로"><img src="./assets/brand.webp" width="520" height="145" alt="보장인덱스" loading="lazy"></a>
     <p>가입한 보험을 쉽게 읽는 가이드</p>
-    <a class="text-link to-top" href="#top">맨 위로 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+    <a class="text-link to-top" href="#top">맨 위로 <img class="icon" src="./assets/icons/arrow-up.png" alt="" width="24" height="24"></a>
   </footer>
 </body>
 </html>
