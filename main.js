@@ -73,6 +73,7 @@
     if (list.children.length) {
       carriers.hidden = false;
       const viewport = carriers.querySelector('.carrier-window');
+      const phone = matchMedia('(max-width: 720px)');
       let duplicate = null, enabled = false, frame = 0, onScreen = !('IntersectionObserver' in window);
       let tiles = [], half = 1, sizePx = 0;
       let painted = new Set();
@@ -107,7 +108,8 @@
       }
       const size = () => {
         const width = list.offsetWidth;
-        track.style.setProperty('--carrier-duration', (width / 25.6).toFixed(2) + 's');
+        const pixelsPerSecond = phone.matches ? 16 : 25.6;
+        track.style.setProperty('--carrier-duration', (width / pixelsPerSecond).toFixed(2) + 's');
         const next = !reduced.matches && list.scrollWidth > viewport.clientWidth + 2;
         if (enabled !== next) {
           enabled = next;
@@ -132,6 +134,7 @@
       }
       document.addEventListener('visibilitychange',reconcileArc);
       reduced.addEventListener?.('change',size);
+      phone.addEventListener?.('change',size);
       addEventListener('resize',size,{passive:true});
       addEventListener('load',size,{once:true});
       if ('ResizeObserver' in window) new ResizeObserver(size).observe(carriers.querySelector('.carrier-window'));
