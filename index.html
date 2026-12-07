@@ -7,9 +7,9 @@
   <meta name="description" content="보험료가 부담될 때 확인할 항목부터 보장 범위, 청구서류, 숨은보험금 공식 조회까지. 내 보험을 스스로 살펴보는 보장인덱스입니다.">
   <title>보장인덱스 | 내 보험, 어디까지 보장될까요?</title>
   <link rel="icon" href="./assets/icons/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="./style.css?v=customer7">
+  <link rel="stylesheet" href="./style.css?v=customer9">
   <link rel="stylesheet" href="./guide.css?v=guide1">
-  <script src="./main.js?v=customer7" defer></script>
+  <script src="./main.js?v=customer8" defer></script>
 </head>
 <body class="index-home">
   <a class="skip" href="#content">본문 바로가기</a>
@@ -208,6 +208,75 @@
     </section>
 
 
+    <section class="carrier-band wrap" id="insurers" aria-labelledby="carrier-title">
+      <div class="carrier-inner reveal">
+        <div class="carrier-head">
+          <div>
+            <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 보험회사 안내</p>
+            <h2 id="carrier-title">보험회사 한눈에 보기</h2>
+          </div>
+          <button class="carrier-toggle" type="button" aria-pressed="false" aria-controls="carrier-units" hidden>로고 이동 멈추기</button>
+        </div>
+        <div class="carrier-window">
+          <div class="carrier-track" id="carrier-units">
+            <ul class="carrier-list" aria-label="보험회사 로고 목록">
+              <li><img src="./assets/carriers/samsung-life.webp" alt="삼성생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/hanwha-life.webp" alt="한화생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/kyobo-life.webp" alt="교보생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/samsung-fire.webp" alt="삼성화재" width="320" height="128"></li>
+              <li><img src="./assets/carriers/db-fire.webp" alt="DB손해보험" width="320" height="128"></li>
+              <li><img src="./assets/carriers/kb-fire.webp" alt="KB손해보험" width="320" height="128"></li>
+              <li><img src="./assets/carriers/hyundai.webp" alt="현대해상" width="320" height="128"></li>
+              <li><img src="./assets/carriers/hanwha-fire.webp" alt="한화손해보험" width="320" height="128"></li>
+              <li><img src="./assets/carriers/meritz.webp" alt="메리츠화재" width="320" height="128"></li>
+              <li><img src="./assets/carriers/nh-fire.webp" alt="NH농협손해보험" width="320" height="128"></li>
+              <li><img src="./assets/carriers/heungkuk-fire.webp" alt="흥국화재" width="320" height="128"></li>
+              <li><img src="./assets/carriers/kb-life.webp" alt="KB라이프" width="320" height="128"></li>
+              <li><img src="./assets/carriers/tongyang-life.webp" alt="동양생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/mirae-life.webp" alt="미래에셋생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/lina-fire.webp" alt="라이나손해보험" width="320" height="128"></li>
+              <li><img src="./assets/carriers/heungkuk-life.webp" alt="흥국생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/hana-fire.webp" alt="하나손해보험" width="320" height="128"></li>
+              <li><img src="./assets/carriers/kdb-life.webp" alt="KDB생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/axa.webp" alt="AXA손해보험" width="320" height="128"></li>
+              <li><img src="./assets/carriers/cardif.webp" alt="BNP파리바 카디프생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/aia.webp" alt="AIA생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/shinhan-life.webp" alt="신한라이프" width="320" height="128"></li>
+              <li><img src="./assets/carriers/im-life.webp" alt="iM라이프" width="320" height="128"></li>
+              <li><img src="./assets/carriers/aig.webp" alt="AIG손해보험" width="320" height="128"></li>
+              <li><img src="./assets/carriers/fubon-life.webp" alt="푸본현대생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/ibk-life.webp" alt="IBK연금보험" width="320" height="128"></li>
+              <li><img src="./assets/carriers/lotte-fire.webp" alt="롯데손해보험" width="320" height="128"></li>
+              <li><img src="./assets/carriers/hana-life.webp" alt="하나생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/db-life.webp" alt="DB생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/metlife.webp" alt="메트라이프생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/nh-life.webp" alt="NH농협생명" width="320" height="128"></li>
+              <li><img src="./assets/carriers/abl.webp" alt="ABL생명" width="320" height="128"></li>
+            </ul>
+          </div>
+        </div>
+        <p class="carrier-note">로고는 보험회사 식별을 위한 표시이며, 제휴나 상품 추천을 뜻하지 않습니다.</p>
+      </div>
+    </section>
+
+
+    <section class="review-entry wrap" id="coverage-review" aria-labelledby="review-title">
+      <div class="review-panel reveal">
+        <div class="review-intro">
+          <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 보장점검 안내</p>
+          <h2 id="review-title">새로 가입하기 전에,<br>지금 보험부터.</h2>
+          <p>내고 있는 보험료가 부담되는지, 필요한 보장이 어디까지인지. 보험증권을 기준으로 유지할 부분과 더 확인할 부분을 나눠 보세요.</p>
+          <a class="button button-yellow" href="https://pf.kakao.com/_vRCxmX" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/channel-bubble.svg" width="24" height="24" alt=""> 카카오톡 채널 보기</a>
+          <p class="review-footnote">사이트에서는 상담 접수나 개인 보험정보를 받지 않아요. 주민등록번호나 증권 사진은 공개 채팅에 올리지 마세요.</p>
+        </div>
+        <ul class="review-points" aria-label="보장점검에서 확인하는 항목">
+          <li><img src="./assets/icons/guide-coverage.png" width="30" height="30" alt=""><div><strong>이미 갖고 있는 보장</strong><p>어떤 일에, 언제부터 보장되는지</p></div></li>
+          <li><img src="./assets/icons/claim-receipt.png" width="30" height="30" alt=""><div><strong>지금 내는 보험료</strong><p>갱신 여부와 앞으로 남은 납입기간</p></div></li>
+          <li><img src="./assets/icons/claim-terms.png" width="30" height="30" alt=""><div><strong>변경 전 확인할 조건</strong><p>없어지는 보장과 새 계약의 보장개시일</p></div></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="lookup wrap" id="lookup" aria-labelledby="lookup-title">
       <div class="lookup-box reveal">
         <div class="lookup-icon" aria-hidden="true"><img src="./assets/icons/claim-policy.png" alt="" width="48" height="48"></div>
@@ -232,24 +301,6 @@
       </div>
     </section>
 
-
-    <section class="carrier-band wrap" id="insurers" aria-labelledby="carrier-title" hidden>
-      <div class="carrier-inner reveal">
-        <div class="carrier-head">
-          <div>
-            <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 보험회사 안내</p>
-            <h2 id="carrier-title">취급 보험회사</h2>
-          </div>
-          <button class="carrier-toggle" type="button" aria-pressed="false" aria-controls="carrier-units" hidden>로고 이동 멈추기</button>
-        </div>
-        <div class="carrier-window">
-          <div class="carrier-track" id="carrier-units">
-            <ul class="carrier-list" aria-label="취급 보험회사 목록"><!-- Verified and authorized logos only. --></ul>
-          </div>
-        </div>
-        <p class="carrier-note">취급 상품과 인수 조건은 보험회사와 상품에 따라 달라질 수 있습니다.</p>
-      </div>
-    </section>
 
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <div class="contact-box reveal">
