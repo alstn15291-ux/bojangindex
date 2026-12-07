@@ -66,6 +66,46 @@
     }
   }
 
+  const carriers = document.querySelector('.carrier-band');
+  if (carriers) {
+    const list = carriers.querySelector('.carrier-list');
+    const track = carriers.querySelector('.carrier-track');
+    const control = carriers.querySelector('.carrier-toggle');
+    if (list.children.length) {
+      carriers.hidden = false;
+      let duplicate = null, enabled = false, stopped = false;
+      const toggle = () => {
+        control.hidden = !enabled || reduced.matches;
+        control.setAttribute('aria-pressed', String(stopped));
+        control.textContent = stopped ? '로고 이동 시작' : '로고 이동 멈추기';
+        track.classList.toggle('is-paused', stopped);
+      };
+      const size = () => {
+        const next = !reduced.matches && list.scrollWidth > carriers.querySelector('.carrier-window').clientWidth + 2;
+        if (enabled !== next) {
+          enabled = next;
+          if (enabled) {
+            duplicate = list.cloneNode(true);
+            duplicate.setAttribute('aria-hidden','true');
+            duplicate.setAttribute('inert','');
+            duplicate.removeAttribute('aria-label');
+            track.append(duplicate);
+          } else {
+            duplicate?.remove(); duplicate = null;
+          }
+          track.classList.toggle('is-running',enabled);
+        }
+        toggle();
+      };
+      control.addEventListener('click',()=>{stopped=!stopped;toggle();});
+      reduced.addEventListener?.('change',size);
+      addEventListener('resize',size,{passive:true});
+      addEventListener('load',size,{once:true});
+      if ('ResizeObserver' in window) new ResizeObserver(size).observe(carriers.querySelector('.carrier-window'));
+      requestAnimationFrame(size);
+    }
+  }
+
   const deck = document.getElementById('reading-deck');
   if (!deck) return;
   const area = deck.closest('.reading-body');
