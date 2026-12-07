@@ -598,3 +598,26 @@ html:has(.index-home) {background:#0b1a15}
 .review-points p {font-size:.88rem;color:#c8d8cb;word-break:keep-all}
 @media(max-width:720px){.review-panel {grid-template-columns:1fr}.review-panel::after{width:250px;height:250px}}
 @media(prefers-reduced-motion:reduce){.review-points li:hover{transform:none}}
+
+/* Match the reference's square logo panels and give the ribbon a steady pace. */
+.carrier-head {align-items:start;text-align:center;display:grid;grid-template-columns:1fr;position:relative}
+.carrier-head .eyebrow {justify-content:center;color:#eddb99}
+.carrier-head h2 {margin-top:.32em}
+.carrier-lead {color:#c5d6cb;margin:12px auto 0;max-width:38em;word-break:keep-all;line-height:1.6}
+.carrier-toggle {position:absolute;right:0;top:0;font-size:.78rem}
+.carrier-list li {width:clamp(86px,10vw,128px);height:auto;aspect-ratio:1;padding:9px;border-radius:12px}
+.carrier-list img {max-height:74px}
+.carrier-track.is-running {animation:carrier-continuous var(--carrier-duration,90s) linear infinite}
+.carrier-inner:hover .carrier-track.is-running,.carrier-inner:focus-within .carrier-track.is-running {animation-play-state:running}
+.carrier-track.is-running.is-paused,.carrier-inner:hover .carrier-track.is-running.is-paused,.carrier-inner:focus-within .carrier-track.is-running.is-paused {animation-play-state:paused}
+@keyframes carrier-continuous {to {transform:translate3d(-50%,0,0)}}
+.carrier-note {text-align:center;max-width:44em;margin:20px auto 0;line-height:1.62}
+.carrier-note strong {color:#f0da91}
+.carrier-note small {display:block;margin-top:6px;color:#a9c0b1;font-size:.76rem}
+@media(max-width:720px){
+ .carrier-toggle {position:static;justify-self:end;min-height:36px}
+ .carrier-head h2 {margin-top:.32em}
+ .carrier-lead {font-size:.92rem}
+}
+.carrier-window:focus-visible .carrier-track.is-running {animation-play-state:paused}
+.carrier-note strong {display:inline-block;margin-top:4px;font-size:clamp(1rem,1.5vw,1.2rem)}

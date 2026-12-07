@@ -70,17 +70,12 @@
   if (carriers) {
     const list = carriers.querySelector('.carrier-list');
     const track = carriers.querySelector('.carrier-track');
-    const control = carriers.querySelector('.carrier-toggle');
     if (list.children.length) {
       carriers.hidden = false;
-      let duplicate = null, enabled = false, stopped = false;
-      const toggle = () => {
-        control.hidden = !enabled || reduced.matches;
-        control.setAttribute('aria-pressed', String(stopped));
-        control.textContent = stopped ? '로고 이동 시작' : '로고 이동 멈추기';
-        track.classList.toggle('is-paused', stopped);
-      };
+      let duplicate = null, enabled = false;
       const size = () => {
+        const width = list.offsetWidth;
+        track.style.setProperty('--carrier-duration', (width / 25.6).toFixed(2) + 's');
         const next = !reduced.matches && list.scrollWidth > carriers.querySelector('.carrier-window').clientWidth + 2;
         if (enabled !== next) {
           enabled = next;
@@ -95,9 +90,7 @@
           }
           track.classList.toggle('is-running',enabled);
         }
-        toggle();
       };
-      control.addEventListener('click',()=>{stopped=!stopped;toggle();});
       reduced.addEventListener?.('change',size);
       addEventListener('resize',size,{passive:true});
       addEventListener('load',size,{once:true});
