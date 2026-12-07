@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#bce3c1">
-  <meta name="description" content="보험료가 부담될 때 확인할 항목부터 보장 범위, 청구서류, 숨은보험금 공식 조회까지. 내 보험을 스스로 살펴보는 보장인덱스입니다.">
-  <title>보장인덱스 | 내 보험, 어디까지 보장될까요?</title>
+  <meta name="description" content="매달 내는 보험료의 구성, 병원 진료 후 확인할 담보, 보험료 갱신 시점. 이미 가입한 보험에서 궁금한 것부터 확인하세요.">
+  <title>보장인덱스 | 내 보험, 궁금한 질문부터</title>
   <link rel="icon" href="./assets/icons/app-icon.png" type="image/png">
   <link rel="stylesheet" href="./style.css?v=orbit12">
   <link rel="stylesheet" href="./guide.css?v=guide1">
@@ -19,7 +19,7 @@
     <div class="wrap nav-bar">
       <a class="brand" href="#top" aria-label="보장인덱스 홈"><img src="./assets/wordmark-honey-clear.webp" width="834" height="232" alt="보장인덱스"></a>
       <nav aria-label="주 메뉴">
-        <a class="nav-start" href="#start">보험 점검</a>
+        <a class="nav-start" href="#start">질문 3가지</a>
         <a href="#guide">보장 가이드</a>
         <a href="#before-claim">청구 전 확인</a>
         <a class="nav-contact" href="#contact">문의 안내 <img class="icon" src="./assets/icons/arrow-outbound.png" alt="" width="24" height="24"></a>
@@ -30,15 +30,15 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow hero-in" style="--stagger:0"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 내 보험을 읽는 순서</p>
-          <h1 id="hero-title" aria-label="내 보험, 어디까지 보장될까요?">
+          <p class="eyebrow hero-in" style="--stagger:0"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 이미 가입한 보험부터</p>
+          <h1 id="hero-title" aria-label="내 보험, 궁금한 질문부터.">
             <span class="hero-line" style="--line-order:0" aria-hidden="true"><span>내 보험,</span></span>
-            <span class="hero-line" style="--line-order:1" aria-hidden="true"><span>어디까지</span></span>
-            <span class="hero-line" style="--line-order:2" aria-hidden="true"><span>보장될까요?</span></span>
+            <span class="hero-line" style="--line-order:1" aria-hidden="true"><span>궁금한</span></span>
+            <span class="hero-line" style="--line-order:2" aria-hidden="true"><span>질문부터.</span></span>
           </h1>
-          <p class="hero-summary hero-in" style="--stagger:2">매달 내는 보험료는 알아도, 내 보장은 설명하기 어려울 수 있어요.<br class="on-wide"> 증권에서 딱 한 가지, 가입한 담보 이름부터 찾아보세요.</p>
+          <p class="hero-summary hero-in" style="--stagger:2">매달 내는 보험료는 어디에 쓰일까요? 병원에 다녀왔다면 어떤 담보를 봐야 할까요?<br class="on-wide"> 보험료 구성·청구할 담보·다음 갱신일 중 궁금한 것부터 확인해 보세요.</p>
           <div class="hero-actions hero-in" style="--stagger:3">
-            <a class="button button-dark" href="#start">내 보험 읽는 법 <img class="icon" src="./assets/icons/arrow-next-cream.png" alt="" width="24" height="24"></a>
+            <a class="button button-dark" href="#start">질문 3가지 보기 <img class="icon" src="./assets/icons/arrow-next-cream.png" alt="" width="24" height="24"></a>
           </div>
         </div>
         <div class="hero-visual hero-in" style="--stagger:2" aria-hidden="true">
@@ -70,50 +70,63 @@
     </section>
 
     <nav class="wrap index-rail reveal" aria-label="페이지 바로가기">
-      <a href="#guide"><img src="./assets/icons/guide-coverage.png" alt="" width="28" height="28"><span>보장 읽기</span><img class="rail-arrow" src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></a>
-      <a href="#steps"><img src="./assets/icons/guide-claims.png" alt="" width="28" height="28"><span>청구 체크</span><img class="rail-arrow" src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></a>
-      <a href="#contact"><img src="./assets/icons/status-waiting.png" alt="" width="28" height="28"><span>문의 안내</span><img class="rail-arrow" src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></a>
+      <a href="#premium"><img src="./assets/icons/claim-receipt.png" alt="" width="28" height="28"><span>보험료 구성</span><img class="rail-arrow" src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></a>
+      <a href="#claim-options"><img src="./assets/icons/guide-claims.png" alt="" width="28" height="28"><span>청구할 담보</span><img class="rail-arrow" src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></a>
+      <a href="#renewal"><img src="./assets/icons/claim-calendar.png" alt="" width="28" height="28"><span>다음 갱신일</span><img class="rail-arrow" src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></a>
     </nav>
 
 
     <section class="journey wrap" id="start" aria-labelledby="journey-title">
       <div class="journey-head reveal">
         <div>
-          <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 내 보험 점검</p>
-          <h2 id="journey-title">보험이 복잡하다면,<br>궁금한 것 하나부터.</h2>
+          <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 내 보험에 관한 질문</p>
+          <h2 id="journey-title">오늘 어떤 게 궁금하세요?</h2>
         </div>
-        <p>보험을 바꿀지 결정하기 전에, 이미 가입한 보험에서 확인할 수 있는 것부터 차근차근 살펴보세요.</p>
+        <p>새 계약부터 알아볼 필요는 없어요. 지금 보험에서 확인하려는 질문을 골라 보세요.</p>
       </div>
       <div class="journey-cards">
         <a class="journey-card reveal" href="#premium" style="--stagger:0">
           <img class="journey-icon" src="./assets/icons/claim-receipt.png" alt="" width="42" height="42">
-          <h3>보험료가<br> 부담돼요</h3>
-          <p>보험료만 비교하기 전에 갱신 여부, 남은 납입기간, 해지하면 사라지는 보장을 함께 봐요.</p>
-          <span>점검할 항목 보기 <img src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></span>
+          <h3>매달 내는 보험료,<br> 어디에 가장 많이 쓰고 계세요?</h3>
+          <p>가입한 담보별 보험료를 나눠 보면 어떤 보장에 많이 내는지 알 수 있어요.</p>
+          <span>특약별 보험료 보는 법 <img src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></span>
         </a>
-        <a class="journey-card reveal" href="#guide" style="--stagger:1">
+        <a class="journey-card reveal" href="#claim-options" style="--stagger:1">
           <img class="journey-icon" src="./assets/icons/guide-coverage.png" alt="" width="42" height="42">
-          <h3>뭘 보장받는지<br> 잘 모르겠어요</h3>
-          <p>보험 이름 대신 담보명을 찾고, 약관에서 어떤 경우에 보험금이 나오는지 확인해요.</p>
-          <span>보장 가이드 보기 <img src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></span>
+          <h3>병원비 말고,<br> 내 보험에서 따로 받을 수 있는 게 있을까요?</h3>
+          <p>가입한 특약과 지급 조건에 따라 골절 진단비나 입원일당도 확인할 수 있어요.</p>
+          <span>청구할 담보 찾는 법 <img src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></span>
         </a>
-        <a class="journey-card reveal" href="#lookup" style="--stagger:2">
+        <a class="journey-card reveal" href="#renewal" style="--stagger:2">
           <img class="journey-icon" src="./assets/icons/claim-policy.png" alt="" width="42" height="42">
-          <h3>내 보험과 숨은<br> 보험금이 궁금해요</h3>
-          <p>가입 내역과 숨은보험금은 생명보험협회·손해보험협회의 공식 조회 서비스부터 확인해요.</p>
-          <span>공식 조회 안내 <img src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></span>
+          <h3>내 보험료는 10년 뒤에도<br> 지금과 같을까요?</h3>
+          <p>갱신형 담보가 있다면 어떤 담보가 언제 갱신되는지 확인해 보세요.</p>
+          <span>다음 갱신일 확인하는 법 <img src="./assets/icons/arrow-next.png" alt="" width="16" height="16"></span>
         </a>
       </div>
-      <details class="premium-check reveal" id="premium" open>
-        <summary>보험료가 부담될 때, 해지 전에 볼 것</summary>
-        <div class="premium-inner">
-          <ul>
-            <li><strong>갱신과 납입기간</strong><span>갱신되는 담보인지, 앞으로 얼마나 더 내는지 확인해요.</span></li>
-            <li><strong>없어지는 보장</strong><span>지금 다시 가입하기 어려운 담보나 이미 납입을 마친 계약은 따로 표시해요.</span></li>
-            <li><strong>바꾸기 전 비교</strong><span>신규 계약의 심사 결과, 보장개시일, 면책·감액 등 달라지는 조건을 먼저 확인해요.</span></li>
-          </ul>
-        </div>
-      </details>
+      <div class="answers-stack" style="display:grid;gap:.65rem">
+        <details class="premium-check reveal" id="premium" open>
+          <summary>보험료 구성: 어디에 가장 많이 내고 있나요?</summary>
+          <div class="premium-inner"><ul>
+            <li><strong>담보별 보험료부터</strong><span>증권이나 보험사 앱에서 주계약과 특약별 월 보험료를 찾아보세요. 합계만 보인다면 보험사에 항목별 명세를 요청하세요.</span></li>
+            <li><strong>금액과 지급 조건을 함께</strong><span>비중이 큰 담보가 어떤 상황에 보장되는지 약관에서 확인하세요. 보험료가 높다는 이유만으로 불필요한 담보라는 뜻은 아니에요.</span></li>
+          </ul></div>
+        </details>
+        <details class="premium-check reveal" id="claim-options" open>
+          <summary>청구할 담보: 실손 외에 무엇을 확인하나요?</summary>
+          <div class="premium-inner"><ul>
+            <li><strong>가입한 특약 확인</strong><span>골절 진단비나 입원일당처럼 정해진 금액을 지급하는 담보가 있는지 증권에서 찾아보세요.</span></li>
+            <li><strong>조건과 서류 맞추기</strong><span>담보 이름이 같아도 지급 조건은 다를 수 있어요. <a href="./guides/documents/">청구서류 가이드</a>를 보고 발급 전에 보험사에 필요한 서류를 확인하세요.</span></li>
+          </ul></div>
+        </details>
+        <details class="premium-check reveal" id="renewal" open>
+          <summary>보험료 갱신: 지금 확인할 수 있는 건 뭔가요?</summary>
+          <div class="premium-inner"><ul>
+            <li><strong>갱신형 담보 표시</strong><span>주계약과 특약은 갱신 여부가 서로 다를 수 있어요. 각각의 갱신 여부와 주기를 확인하세요.</span></li>
+            <li><strong>다음 갱신일과 납입기간 확인</strong><span>증권이나 보험사 앱에서 다음 갱신일을 확인하세요. 미래 보험료는 지금 확정할 수 없고, 갱신 안내에서 확인할 수 있어요.</span></li>
+          </ul></div>
+        </details>
+      </div>
     </section>
 
     <section class="guide wrap" id="guide" aria-labelledby="guide-title">
@@ -266,15 +279,15 @@
       <div class="review-panel reveal">
         <div class="review-intro">
           <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 보장점검 안내</p>
-          <h2 id="review-title">새 보험을 알아보기 전에,<br>놓치면 아까운 보장부터.</h2>
-          <p>내고 있는 보험료가 부담되는지, 필요한 보장이 어디까지인지. 보험증권을 기준으로 유지할 부분과 더 확인할 부분을 나눠 보세요.</p>
+          <h2 id="review-title">보험을 바꾸기 전에,<br>지금 계약에서 확인할 세 가지.</h2>
+          <p>매달 내는 돈, 받을 수 있는 보험금의 조건, 앞으로 달라질 수 있는 보험료. 증권에서 보고 싶은 것부터 확인해 보세요.</p>
           <a class="button button-yellow" href="https://pf.kakao.com/_vRCxmX" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/channel-bubble.svg" width="24" height="24" alt=""> <span class="consult-cta-text">카카오톡 상담하기<small>채널로 이동 · 1:1 상담 준비 중</small></span></a>
           <p class="review-footnote">사이트에서는 상담 접수나 개인 보험정보를 받지 않아요. 주민등록번호나 증권 사진은 공개 채팅에 올리지 마세요.</p>
         </div>
         <ul class="review-points" aria-label="보장점검에서 확인하는 항목">
-          <li><img src="./assets/icons/guide-coverage.png" width="30" height="30" alt=""><div><strong>이미 갖고 있는 보장</strong><p>어떤 일에, 언제부터 보장되는지</p></div></li>
-          <li><img src="./assets/icons/claim-receipt.png" width="30" height="30" alt=""><div><strong>지금 내는 보험료</strong><p>갱신 여부와 앞으로 남은 납입기간</p></div></li>
-          <li><img src="./assets/icons/claim-terms.png" width="30" height="30" alt=""><div><strong>변경 전 확인할 조건</strong><p>없어지는 보장과 새 계약의 보장개시일</p></div></li>
+          <li><img src="./assets/icons/guide-coverage.png" width="30" height="30" alt=""><div><strong>보험료의 구성</strong><p>비중이 큰 담보와 실제로 보장하는 상황</p></div></li>
+          <li><img src="./assets/icons/claim-receipt.png" width="30" height="30" alt=""><div><strong>병원 진료 후 확인할 담보</strong><p>실손 외에 별도로 가입한 진단비·입원일당 등</p></div></li>
+          <li><img src="./assets/icons/claim-terms.png" width="30" height="30" alt=""><div><strong>갱신과 납입 일정</strong><p>갱신형 특약, 다음 갱신일, 남은 납입기간</p></div></li>
         </ul>
       </div>
     </section>
@@ -293,7 +306,7 @@
 
     <section class="journey-faq wrap" id="faq" aria-labelledby="faq-title">
       <div class="journey-head reveal">
-        <div><p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 자주 묻는 질문</p><h2 id="faq-title">헷갈리는 부분만<br>바로 확인하세요.</h2></div>
+        <div><p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 자주 묻는 질문</p><h2 id="faq-title">증권을 볼 때<br>자주 막히는 질문들.</h2></div>
         <p>가입 내역 확인부터 청구 준비까지, 자주 헷갈리는 부분을 짚었어요.</p>
       </div>
       <div class="faq-list reveal">
@@ -308,8 +321,8 @@
       <div class="contact-box reveal">
         <div>
           <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 문의 안내</p>
-          <h2 id="contact-title">보험료는 내고 있는데,<br>뭘 보장받는지 모르겠다면</h2>
-          <p>보험료가 부담되는지, 청구할 수 있는지. 가장 궁금한 것 하나부터 정리해 보세요. 이 홈페이지에서는 개인정보를 받지 않아요.</p>
+          <h2 id="contact-title">보험료·청구·갱신 중<br>아직 궁금한 점이 있나요?</h2>
+          <p>어떤 계약의 어떤 항목이 궁금한지 한 줄로 정리해 보세요. 이 홈페이지에서는 상담 접수나 개인정보를 받지 않아요.</p>
         </div>
         <div class="contact-action">
           <p class="contact-status"><img class="status-icon" src="./assets/icons/status-waiting.png" alt="" width="12" height="12"> 궁금한 점 하나부터</p>
