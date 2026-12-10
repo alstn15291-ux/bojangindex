@@ -76,7 +76,7 @@
       return haystack.includes(q);
     });
 
-    list.replaceChildren(...shown.map(makeCard));
+    list.replaceChildren(...shown.map(post => makeCard(post, posts.indexOf(post))));
     list.hidden = shown.length === 0;
     empty.hidden = shown.length !== 0;
     count.textContent = state.query.trim() || state.category !== '전체'
