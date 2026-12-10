@@ -1,5 +1,17 @@
 (() => {
   'use strict';
+
+  // KakaoTalk consultation clicks → GA4 event (no-op when gtag.js is unavailable)
+  document.addEventListener('click', event => {
+    const link = event.target instanceof Element ? event.target.closest('a[href*="pf.kakao.com"]') : null;
+    if (!link || typeof gtag !== 'function') return;
+    gtag('event', 'kakao_consult_click', {
+      link_url: link.href,
+      link_text: (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 100),
+      link_location: link.classList.contains('floating-channel') ? 'floating_button' : 'inline_button'
+    });
+  });
+
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const picture = document.querySelector('.hero-artwork picture');
   if (picture) {
