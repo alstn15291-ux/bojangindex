@@ -154,6 +154,52 @@
     }
   }
 
+  // 내 보험 30초 셀프 체크 — 선택 즉시 요약을 갱신하고 GA4로 남긴다.
+  const selfcheck = document.getElementById('selfcheck-form');
+  if (selfcheck) {
+    const panel = selfcheck.closest('.selfcheck-panel');
+    const summary = document.getElementById('selfcheck-summary');
+    const linkList = document.getElementById('selfcheck-links');
+    const boxes = [...selfcheck.querySelectorAll('input[name="selfcheck"]')];
+    const suggestions = {
+      renewal: {label: '보험료 구성 보는 법', href: '#premium'},
+      specials: {label: '청구할 담보 찾는 법', href: '#claim-options'},
+      care: {label: '180일·365일 간병 차이', href: './posts/care-365/'},
+      claim: {label: '청구 전 확인 3가지', href: './posts/claim-3-checks/'},
+      scope: {label: '보장 범위 읽는 법', href: './guides/scope/'}
+    };
+    const render = report => {
+      const picked = boxes.filter(box => box.checked).map(box => box.value);
+      const count = picked.length;
+      summary.textContent = count === 0
+        ? '항목을 고르면 지금 확인할 곳을 알려드려요.'
+        : count <= 2
+          ? `${count}개 항목 해당 — 지금 증권 한 번만 훑어봐도 새는 보험료를 줄일 수 있어요.`
+          : count <= 4
+            ? `${count}개 항목 해당 — 한 번에 정리하는 게 좋아요. 증권과 약관을 펴 놓고 순서대로 확인해 보세요.`
+            : '5개 항목 모두 해당 — 보장이 겹치거나 비어 있을 가능성이 커요. 증권 한 장으로 정리해 보는 걸 권해요.';
+      const links = picked.filter(key => suggestions[key]).map(key => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = suggestions[key].href;
+        link.textContent = suggestions[key].label;
+        item.append(link);
+        return item;
+      });
+      linkList.replaceChildren(...links);
+      linkList.hidden = links.length === 0;
+      panel.classList.toggle('is-active', count > 0);
+      if (!report || typeof gtag !== 'function') return;
+      gtag('event', 'self_check_complete', {
+        check_count: count,
+        checks: picked.join(',') || 'none'
+      });
+    };
+    for (const box of boxes) box.addEventListener('change', () => render(true));
+    selfcheck.addEventListener('reset', () => setTimeout(() => render(false), 0));
+    render(false);
+  }
+
   const deck = document.getElementById('reading-deck');
   if (!deck) return;
   const area = deck.closest('.reading-body');
