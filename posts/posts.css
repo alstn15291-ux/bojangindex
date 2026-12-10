@@ -20,6 +20,7 @@
 .board-search input {width:100%;min-height:44px;border:0;background:none;color:#f4f3e9;font:inherit;font-size:.92rem}
 .board-search input::placeholder {color:#93ac9c}
 .board-search input:focus-visible {outline:0}
+.board-search input::-webkit-search-cancel-button,.board-search input::-webkit-search-decoration {-webkit-appearance:none;appearance:none;display:none}
 
 .board-count {margin-top:20px;color:#a9c0b1;font-size:.86rem}
 .board-list {list-style:none;margin:clamp(16px,2.4vw,26px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
