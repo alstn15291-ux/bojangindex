@@ -11,6 +11,8 @@
 
   const state = {category: '전체', query: ''};
   let posts = [];
+  let signature = '';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   const track = (name, params) => {
     if (typeof gtag !== 'function') return;
@@ -19,11 +21,15 @@
 
   const formatDate = value => String(value || '').replaceAll('-', '.');
 
-  const makeCard = (post, index) => {
+  const makeCard = (post, index, order) => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.className = 'post-card';
     link.href = `./${post.slug}/`;
+    if (order >= 0) {
+      link.classList.add('is-entering');
+      link.style.setProperty('--enter-order', Math.min(order, 7));
+    }
 
     const top = document.createElement('div');
     top.className = 'post-card-top';
@@ -76,7 +82,10 @@
       return haystack.includes(q);
     });
 
-    list.replaceChildren(...shown.map(post => makeCard(post, posts.indexOf(post))));
+    const nextSignature = shown.map(post => post.slug).join('|');
+    const animate = nextSignature !== signature && !reduced.matches;
+    signature = nextSignature;
+    list.replaceChildren(...shown.map((post, order) => makeCard(post, posts.indexOf(post), animate ? order : -1)));
     list.hidden = shown.length === 0;
     empty.hidden = shown.length !== 0;
     count.textContent = state.query.trim() || state.category !== '전체'

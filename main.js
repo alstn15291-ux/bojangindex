@@ -13,6 +13,21 @@
   });
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 셀프점검에서 처음 항목을 고른 순간, 하단 카카오 버튼이 한 번만 은은하게 시선을 끈다.
+  const floatingChannel = document.querySelector('.floating-channel');
+  let channelCued = false;
+  const cueFloatingChannel = () => {
+    if (channelCued || !floatingChannel || reduced.matches) return;
+    channelCued = true;
+    const release = () => floatingChannel.classList.remove('is-cued');
+    floatingChannel.classList.add('is-cued');
+    floatingChannel.addEventListener('animationend', event => {
+      if (event.animationName === 'channel-halo') release();
+    }, {once:true});
+    setTimeout(release, 4000);
+  };
+
   const picture = document.querySelector('.hero-artwork picture');
   if (picture) {
     const image = picture.querySelector('img');
@@ -174,9 +189,20 @@
       'maturity-unknown': {label: '보장 만기·납입기간 확인', href: '#renewal'}
     };
     const maxLinks = 4;
+    const result = selfcheck.querySelector('.selfcheck-result');
+    const replayResult = () => {
+      if (!result) return;
+      result.classList.remove('is-refreshing');
+      void result.offsetWidth;
+      result.classList.add('is-refreshing');
+    };
+    let previousCount = 0;
     const render = report => {
       const picked = boxes.filter(box => box.checked).map(box => box.value);
       const count = picked.length;
+      const before = previousCount;
+      const changed = count !== before;
+      previousCount = count;
       summary.textContent = count === 0
         ? '보험은 많이 가입하는 것보다, 제대로 알고 유지하는 것이 중요합니다. 위 10가지 항목 중 해당하는 내용을 골라 보세요.'
         : `${count}개 항목 해당 — 위 10가지 중 단 하나라도 해당된다면, 지금은 보험을 추가로 가입하기보다 기존 보험부터 점검해야 할 때입니다.`;
@@ -190,12 +216,15 @@
         const link = document.createElement('a');
         link.href = suggestion.href;
         link.textContent = suggestion.label;
+        item.style.setProperty('--chip-order', links.length);
         item.append(link);
         links.push(item);
       }
       linkList.replaceChildren(...links);
       linkList.hidden = links.length === 0;
       panel.classList.toggle('is-active', count > 0);
+      if (changed && !reduced.matches) replayResult();
+      if (before === 0 && count > 0) cueFloatingChannel();
       if (!report || typeof gtag !== 'function') return;
       gtag('event', 'self_check_complete', {
         check_count: count,
