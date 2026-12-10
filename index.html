@@ -32,10 +32,10 @@
   <meta name="twitter:description" content="매달 내는 보험료의 구성, 병원 진료 후 확인할 담보, 보험료 갱신 시점. 이미 가입한 보험에서 궁금한 것부터 확인하세요.">
   <meta name="twitter:image" content="https://alstn15291-ux.github.io/bojangindex/assets/og-cover.png">
   <link rel="icon" href="./assets/icons/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="./style.css?v=selfcheck3">
+  <link rel="stylesheet" href="./style.css?v=selfcheck4">
   <link rel="stylesheet" href="./guide.css?v=guide1">
   <link rel="stylesheet" href="./posts/posts.css?v=posts3">
-  <script src="./main.js?v=selfcheck1" defer></script>
+  <script src="./main.js?v=selfcheck2" defer></script>
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="./typography.css?v=pretendard2">
 </head>
@@ -322,9 +322,11 @@
     <section class="selfcheck wrap" id="self-check" aria-labelledby="selfcheck-title">
       <div class="selfcheck-panel reveal">
         <div class="selfcheck-head">
-          <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 내 보험 30초 셀프 체크</p>
-          <h2 id="selfcheck-title">내 보험,<br>어디가 비어 있을까요?</h2>
-          <p>해당되는 항목만 눌러 보세요. 지금 증권에서 먼저 볼 곳을 알려드려요. 선택한 내용은 저장되지 않습니다.</p>
+          <div class="selfcheck-head-main">
+            <p class="eyebrow"><img class="label-tab" src="./assets/icons/section-bookmark.png" alt="" width="16" height="16"> 내 보험 셀프점검 체크리스트</p>
+            <h2 id="selfcheck-title">내 보험,<br>어디가 비어 있을까요?</h2>
+            <p>해당되는 항목만 눌러 보세요. 지금 증권에서 먼저 볼 곳을 알려드려요. 선택한 내용은 저장되지 않습니다.</p>
+          </div>
           <ol class="selfcheck-steps" aria-label="셀프 체크 진행 순서">
             <li>해당되는 항목 체크</li>
             <li>맞춤 요약 확인</li>
@@ -333,15 +335,20 @@
         </div>
         <form class="selfcheck-form" id="selfcheck-form" novalidate>
           <fieldset class="selfcheck-list">
-            <legend class="sr-only">내 보험 셀프 체크 항목</legend>
-            <label class="check-item"><input type="checkbox" name="selfcheck" value="renewal"><span class="check-box" aria-hidden="true"></span><span class="check-text"><strong>갱신형·비갱신형 구분이 헷갈린다</strong><small>내 보험료가 언제 오르는지 모르겠어요</small></span></label>
-            <label class="check-item"><input type="checkbox" name="selfcheck" value="specials"><span class="check-box" aria-hidden="true"></span><span class="check-text"><strong>최근 3년, 특약을 한 번도 점검하지 않았다</strong><small>가입할 때 받은 그대로예요</small></span></label>
-            <label class="check-item"><input type="checkbox" name="selfcheck" value="care"><span class="check-box" aria-hidden="true"></span><span class="check-text"><strong>부모님이나 가족의 간병·치매 대비가 비어 있다</strong><small>요양병원 간병비는 생각해 본 적이 없어요</small></span></label>
-            <label class="check-item"><input type="checkbox" name="selfcheck" value="claim"><span class="check-box" aria-hidden="true"></span><span class="check-text"><strong>병원에 다녀오고도 청구를 빠뜨린 것 같다</strong><small>실손 말고 받을 게 있었는지 모르겠어요</small></span></label>
-            <label class="check-item"><input type="checkbox" name="selfcheck" value="scope"><span class="check-box" aria-hidden="true"></span><span class="check-text"><strong>사망·후유장해 보장이 얼마인지 모른다</strong><small>가족이 받을 금액을 확인한 적이 없어요</small></span></label>
+            <legend class="sr-only">내 보험 셀프 체크 10가지 항목</legend>
+            <label class="check-item"><input type="checkbox" name="selfcheck" value="coverage-unknown"><span class="check-box" aria-hidden="true"></span><span class="check-text">현재 내가 어떤 보험에 가입되어 있고, 어떤 보장을 받고 있는지 <em>정확히 모른다.</em></span></label>
+            <label class="check-item"><input type="checkbox" name="selfcheck" value="premium-burden"><span class="check-box" aria-hidden="true"></span><span class="check-text">매월 납입하는 <em>보험료가 부담스럽다.</em></span></label>
+            <label class="check-item"><input type="checkbox" name="selfcheck" value="no-advisor"><span class="check-box" aria-hidden="true"></span><span class="check-text">기존 담당 설계사가 퇴사하여 보험에 대해 문의하거나 <em>관리받을 곳이 없다.</em></span></label>
+            <label class="check-item"><input type="checkbox" name="selfcheck" value="renewal-type"><span class="check-box" aria-hidden="true"></span><span class="check-text">내 보험이 갱신형인지 비갱신형인지, 갱신 시 보험료가 <em>얼마나 인상될 수 있는지 모른다.</em></span></label>
+            <label class="check-item"><input type="checkbox" name="selfcheck" value="ci-policy"><span class="check-box" aria-hidden="true"></span><span class="check-text">가입한 보험 중 <em>CI보험이 있다.</em></span></label>
+            <label class="check-item"><input type="checkbox" name="selfcheck" value="overlap"><span class="check-box" aria-hidden="true"></span><span class="check-text">여러 보험에 가입되어 있어 보장이 불필요하게 중복되거나, <em>보험료가 낭비되고 있는 것 같다.</em></span></label>
+            <label class="check-item"><input type="checkbox" name="selfcheck" value="refund-type"><span class="check-box" aria-hidden="true"></span><span class="check-text">내 보험이 만기환급형인지 순수보장형인지 모르며, <em>과도한 적립보험료가 포함되어 있는지도 확인하지 못했다.</em></span></label>
+            <label class="check-item"><input type="checkbox" name="selfcheck" value="indemnity-renewal"><span class="check-box" aria-hidden="true"></span><span class="check-text">가입한 실손보험이 <em>재가입이나 약관상 보장 변경 대상인지 모른다.</em></span></label>
+            <label class="check-item"><input type="checkbox" name="selfcheck" value="narrow-brain-heart"><span class="check-box" aria-hidden="true"></span><span class="check-text">보장범위가 좁은 <em>뇌출혈, 뇌졸중, 급성심근경색</em>에 가입되어 있다.</span></label>
+            <label class="check-item"><input type="checkbox" name="selfcheck" value="maturity-unknown"><span class="check-box" aria-hidden="true"></span><span class="check-text">현재 가입한 보험이 몇 세까지 보장되는지, 보장 만기는 언제인지 <em>정확히 모른다.</em></span></label>
           </fieldset>
           <div class="selfcheck-result" id="selfcheck-result">
-            <p class="selfcheck-summary" id="selfcheck-summary" aria-live="polite">항목을 고르면 지금 확인할 곳을 알려드려요.</p>
+            <p class="selfcheck-summary" id="selfcheck-summary" aria-live="polite">보험은 많이 가입하는 것보다, 제대로 알고 유지하는 것이 중요합니다. 위 10가지 항목 중 해당하는 내용을 골라 보세요.</p>
             <ul class="selfcheck-links" id="selfcheck-links" hidden></ul>
           </div>
           <div class="selfcheck-actions">

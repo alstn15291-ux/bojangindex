@@ -154,7 +154,7 @@
     }
   }
 
-  // 내 보험 30초 셀프 체크 — 선택 즉시 요약을 갱신하고 GA4로 남긴다.
+  // 내 보험 셀프점검 체크리스트 — 선택 즉시 요약을 갱신하고 GA4로 남긴다.
   const selfcheck = document.getElementById('selfcheck-form');
   if (selfcheck) {
     const panel = selfcheck.closest('.selfcheck-panel');
@@ -162,30 +162,37 @@
     const linkList = document.getElementById('selfcheck-links');
     const boxes = [...selfcheck.querySelectorAll('input[name="selfcheck"]')];
     const suggestions = {
-      renewal: {label: '보험료 구성 보는 법', href: '#premium'},
-      specials: {label: '청구할 담보 찾는 법', href: '#claim-options'},
-      care: {label: '180일·365일 간병 차이', href: './posts/care-365/'},
-      claim: {label: '청구 전 확인 3가지', href: './posts/claim-3-checks/'},
-      scope: {label: '보장 범위 읽는 법', href: './guides/scope/'}
+      'coverage-unknown': {label: '내보험찾아줌으로 가입 내역 확인', href: '#lookup'},
+      'premium-burden': {label: '보험료 구성 보는 법', href: '#premium'},
+      'no-advisor': {label: '보장점검에서 볼 세 가지', href: '#coverage-review'},
+      'renewal-type': {label: '갱신 여부·갱신일 확인', href: '#renewal'},
+      'ci-policy': {label: '진단·수술 지급 조건', href: './guides/diagnosis-surgery/'},
+      'overlap': {label: '담보별 보험료 명세 보기', href: '#premium'},
+      'refund-type': {label: '적립보험료 확인', href: '#premium'},
+      'indemnity-renewal': {label: '실손 갱신·재가입 확인', href: '#renewal'},
+      'narrow-brain-heart': {label: '보장 범위 읽는 법', href: './guides/scope/'},
+      'maturity-unknown': {label: '보장 만기·납입기간 확인', href: '#renewal'}
     };
+    const maxLinks = 4;
     const render = report => {
       const picked = boxes.filter(box => box.checked).map(box => box.value);
       const count = picked.length;
       summary.textContent = count === 0
-        ? '항목을 고르면 지금 확인할 곳을 알려드려요.'
-        : count <= 2
-          ? `${count}개 항목 해당 — 지금 증권 한 번만 훑어봐도 새는 보험료를 줄일 수 있어요.`
-          : count <= 4
-            ? `${count}개 항목 해당 — 한 번에 정리하는 게 좋아요. 증권과 약관을 펴 놓고 순서대로 확인해 보세요.`
-            : '5개 항목 모두 해당 — 보장이 겹치거나 비어 있을 가능성이 커요. 증권 한 장으로 정리해 보는 걸 권해요.';
-      const links = picked.filter(key => suggestions[key]).map(key => {
+        ? '보험은 많이 가입하는 것보다, 제대로 알고 유지하는 것이 중요합니다. 위 10가지 항목 중 해당하는 내용을 골라 보세요.'
+        : `${count}개 항목 해당 — 위 10가지 중 단 하나라도 해당된다면, 지금은 보험을 추가로 가입하기보다 기존 보험부터 점검해야 할 때입니다.`;
+      const links = [];
+      const seen = new Set();
+      for (const key of picked) {
+        const suggestion = suggestions[key];
+        if (!suggestion || seen.has(suggestion.href) || links.length >= maxLinks) continue;
+        seen.add(suggestion.href);
         const item = document.createElement('li');
         const link = document.createElement('a');
-        link.href = suggestions[key].href;
-        link.textContent = suggestions[key].label;
+        link.href = suggestion.href;
+        link.textContent = suggestion.label;
         item.append(link);
-        return item;
-      });
+        links.push(item);
+      }
       linkList.replaceChildren(...links);
       linkList.hidden = links.length === 0;
       panel.classList.toggle('is-active', count > 0);

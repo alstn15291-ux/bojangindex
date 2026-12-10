@@ -629,20 +629,23 @@ html:has(.index-home) {background:#0b1a15}
 .carrier-note strong {margin-bottom:5px}
 @media(max-width:720px){.carrier-window:has(.carrier-track.is-running){padding-block:31px 16px}}
 
-/* 내 보험 30초 셀프 체크 */
+/* 내 보험 셀프점검 체크리스트 */
 .selfcheck {padding-top:clamp(32px,5.5vw,80px)}
-.selfcheck-panel {position:relative;isolation:isolate;display:grid;grid-template-columns:.86fr 1.14fr;align-items:start;gap:clamp(22px,4vw,54px);overflow:hidden;padding:clamp(24px,4.2vw,54px);border:1px solid #3d5f4b;border-radius:clamp(22px,3.6vw,42px);background:#142a22}
+.selfcheck-panel {position:relative;isolation:isolate;display:grid;gap:clamp(22px,3.4vw,40px);overflow:hidden;padding:clamp(24px,4.2vw,54px);border:1px solid #3d5f4b;border-radius:clamp(22px,3.6vw,42px);background:#142a22}
+.selfcheck-head {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(18px,3.2vw,44px)}
 .selfcheck-panel::after {content:"";position:absolute;z-index:-1;right:-130px;top:-160px;width:330px;height:330px;border-radius:50%;border:1px solid #5c7d685c;box-shadow:0 0 0 30px #8ab08712,0 0 0 60px #8ab0870a;pointer-events:none}
 .selfcheck-head .eyebrow {color:#edda95}
 .selfcheck-head h2 {margin:13px 0 0;color:#f4f3e9;font-size:clamp(2rem,3.9vw,3.1rem);font-weight:745;line-height:1.18;letter-spacing:-.05em}
-.selfcheck-head p:not(.eyebrow) {margin-top:14px;color:#c5d6cb;font-size:clamp(.95rem,1.15vw,1.03rem);line-height:1.7;max-width:24em;word-break:keep-all}
-.selfcheck-steps {counter-reset:step;display:grid;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.selfcheck-head p:not(.eyebrow) {margin-top:14px;color:#c5d6cb;font-size:clamp(.95rem,1.15vw,1.03rem);line-height:1.7;max-width:26em;word-break:keep-all}
+.selfcheck-steps {counter-reset:step;display:grid;gap:10px;margin:0;padding:0;list-style:none;min-width:max-content}
 .selfcheck-steps li {display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:11px;color:#c5d6cb;font-size:.88rem;line-height:1.5;word-break:keep-all}
 .selfcheck-steps li::before {counter-increment:step;content:counter(step);display:grid;place-items:center;width:24px;height:24px;border:1px solid #6d8878;border-radius:50%;color:#f0da91;font-size:.74rem;font-weight:760}
 .selfcheck-steps li:last-child::before {border-color:#c8b268;background:#2a3826}
 .selfcheck-form {display:grid;gap:14px;min-width:0}
-.selfcheck-list {display:grid;gap:9px;margin:0;padding:0;border:0;min-width:0}
-.check-item {position:relative;display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border:1px solid #3b5a4a;border-radius:14px;background:#0f211a;cursor:pointer;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.selfcheck-list {counter-reset:check;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;border:0;min-width:0}
+.check-item {position:relative;display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border:1px solid #3b5a4a;border-radius:14px;background:#0f211a;cursor:pointer;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.check-item::before {counter-increment:check;content:counter(check,decimal-leading-zero);flex:none;min-width:18px;margin-top:2px;color:#7d9a89;font-size:.72rem;font-weight:800;line-height:1.55;font-variant-numeric:tabular-nums;letter-spacing:.02em;transition:color .2s var(--ease)}
+.check-item:has(input:checked)::before {color:#f0da91}
 .check-item:hover {border-color:#6f8f7a;background:#16291f}
 .check-item input {position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .check-box {flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:1px solid #75907e;border-radius:7px;background:#0b1a15;transition:background-color .18s var(--ease),border-color .18s var(--ease)}
@@ -651,9 +654,8 @@ html:has(.index-home) {background:#0b1a15}
 .check-item input:checked + .check-box::after {transform:rotate(45deg) scale(1)}
 .check-item:has(input:checked) {border-color:#8d9a63;background:#1c3226}
 .check-item:has(input:focus-visible) {outline:3px solid #edda95;outline-offset:3px}
-.check-text {display:grid;gap:2px;min-width:0}
-.check-text strong {color:#f4f3e9;font-size:.95rem;font-weight:725;line-height:1.45;word-break:keep-all}
-.check-text small {color:#a9c0b1;font-size:.8rem;line-height:1.5;word-break:keep-all}
+.check-text {min-width:0;color:#dfe9e0;font-size:.93rem;font-weight:525;line-height:1.55;word-break:keep-all}
+.check-text em {color:#f2d98d;font-style:normal;font-weight:760}
 .selfcheck-result {padding:14px 16px;border:1px dashed #4e6d59;border-radius:14px;background:#0b1a15}
 .selfcheck-summary {color:#dfe9e0;font-size:.93rem;line-height:1.62;word-break:keep-all}
 .selfcheck-panel.is-active .selfcheck-summary {color:#f7f2dc}
@@ -664,8 +666,11 @@ html:has(.index-home) {background:#0b1a15}
 .selfcheck-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .selfcheck-reset {min-height:44px;padding:0 4px;border:0;background:none;color:#c5d6cb;font:inherit;font-size:.86rem;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .selfcheck-reset:hover {color:#f0da91}
-@media(min-width:881px){.selfcheck-head {align-self:center}}
-@media(max-width:880px){.selfcheck-panel {grid-template-columns:1fr}}
+@media(max-width:880px){
+  .selfcheck-head {grid-template-columns:1fr;align-items:start;gap:18px}
+  .selfcheck-steps {justify-self:start}
+  .selfcheck-list {grid-template-columns:1fr}
+}
 @media(max-width:720px){
   .selfcheck-head h2 {font-size:clamp(1.9rem,7.4vw,2.4rem)}
   .check-item {padding:12px 13px}
