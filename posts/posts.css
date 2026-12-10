@@ -78,8 +78,11 @@
 .day-fill {left:0;width:var(--portion,49.3%);padding-left:13px;color:#10231a;background:linear-gradient(90deg,#8fb99a,#a9c7a6)}
 .day-gap {left:49.3%;right:0;justify-content:center;color:#f0c9b8;background:repeating-linear-gradient(135deg,#3d2b25 0 7px,#2c211d 7px 14px)}
 .day-extend {left:49.3%;right:0;justify-content:center;color:#182a1f;background:#edda93}
-.day-axis {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 8px;margin-top:-10px;color:#9db4a6;font-size:.76rem}
-.day-axis .mid {grid-column:2;justify-self:start;margin-left:calc(49.3% - 0.6em)}
+.day-axis {position:relative;height:18px;margin-top:-2px;color:#9db4a6;font-size:.76rem}
+.day-axis span {position:absolute;top:0;white-space:nowrap}
+.day-axis span:nth-child(1) {left:0}
+.day-axis span:nth-child(2) {left:49.3%;transform:translateX(-50%)}
+.day-axis span:nth-child(3) {right:0}
 
 /* 일반암 · 유사암 비율 */
 .ratio-chart {display:grid;gap:12px}
