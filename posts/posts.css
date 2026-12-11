@@ -151,3 +151,17 @@
   .post-card.is-entering {animation:none!important;opacity:1;translate:none;scale:none}
   .ratio-bar,.day-fill::before,.day-extend::before {animation:none!important;transform:none!important}
 }
+
+/* 글 상단 요약 이미지 — 가로형(1200×675) 전용 */
+.post-page .article-figure.post-hero {margin:0 0 clamp(20px,3.4vw,34px);padding:clamp(8px,1.6vw,14px);border-radius:22px}
+.post-page .article-figure.post-hero img {width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #2f4a3c;border-radius:15px}
+.post-page .article-figure.post-hero figcaption {margin-top:10px}
+
+/* 긴 제목 대응 — 키워드가 들어간 제목도 두 줄 안에서 읽히도록 */
+.post-page .article-head h1 {max-width:32ch;font-size:clamp(1.72rem,3.6vw,2.95rem);letter-spacing:-.055em;line-height:1.22}
+
+/* 자주 묻는 질문 */
+.post-faq {display:grid;gap:12px;margin-top:1.1em}
+.post-faq .qa {padding:clamp(15px,2.4vw,20px) clamp(16px,2.6vw,22px);border:1px solid #3b5a4a;border-radius:16px;background:#12241d}
+.post-faq .qa h3 {margin:0;color:#f0da91;font-size:clamp(.98rem,1.5vw,1.06rem);font-weight:760;line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
+.post-faq .qa p {margin:8px 0 0;color:#c5d6cb;font-size:clamp(.93rem,1.45vw,1rem);line-height:1.78;word-break:keep-all}
