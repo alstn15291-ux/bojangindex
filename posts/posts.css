@@ -165,3 +165,8 @@
 .post-faq .qa {padding:clamp(15px,2.4vw,20px) clamp(16px,2.6vw,22px);border:1px solid #3b5a4a;border-radius:16px;background:#12241d}
 .post-faq .qa h3 {margin:0;color:#f0da91;font-size:clamp(.98rem,1.5vw,1.06rem);font-weight:760;line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
 .post-faq .qa p {margin:8px 0 0;color:#c5d6cb;font-size:clamp(.93rem,1.45vw,1rem);line-height:1.78;word-break:keep-all}
+
+/* 본문 소제목(h3) — 해지 전 확인 단계처럼 문단 안에서 위계를 나눌 때 */
+.post-page .article-section h3 {margin:1.3em 0 .55em;color:#f0da91;font-size:clamp(1rem,1.6vw,1.1rem);font-weight:760;line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
+.post-page .article-section h3:first-of-type {margin-top:1em}
+.post-page .article-section strong {color:#f4f3e9;font-weight:760}
