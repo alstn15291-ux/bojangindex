@@ -12,6 +12,29 @@
     });
   });
 
+  // 질문 3가지(premium-check): 새로고침·뒤로가기(bfcache 복원 포함)에는 항상 접힌 상태로 시작하고,
+  // 화면 안에서 해당 항목으로 점프하는 링크를 눌렀을 때만 그 항목을 펼친다.
+  const premiumChecks = Array.from(document.querySelectorAll('details.premium-check'));
+  if (premiumChecks.length) {
+    const closeAllPremiumChecks = () => {
+      for (const item of premiumChecks) item.removeAttribute('open');
+    };
+    closeAllPremiumChecks();
+    document.addEventListener('DOMContentLoaded', closeAllPremiumChecks);
+    addEventListener('pageshow', closeAllPremiumChecks);
+    document.addEventListener('click', event => {
+      const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+      if (!link) return;
+      const id = decodeURIComponent((link.getAttribute('href') || '').slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (!target || !target.matches('details.premium-check')) return;
+      for (const item of premiumChecks) {
+        if (item !== target) item.removeAttribute('open');
+      }
+      target.setAttribute('open', '');
+    });
+  }
+
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   // 셀프점검에서 처음 항목을 고른 순간, 하단 카카오 버튼이 한 번만 은은하게 시선을 끈다.

@@ -157,6 +157,20 @@
 .post-page .article-figure.post-hero img {width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #2f4a3c;border-radius:15px}
 .post-page .article-figure.post-hero figcaption {margin-top:10px}
 
+/* 글 제목 왼쪽 뒤로가기 — 실전 정보 목록으로 */
+.post-title-row {display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,16px)}
+.post-title-row h1 {flex:1 1 auto;min-width:0}
+.post-back-btn {flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-top:.18em;border:1px solid #47604f;border-radius:50%;background:#12241d;color:#f0da91;text-decoration:none;transition:border-color .22s var(--ease),background-color .22s var(--ease),color .22s var(--ease),transform .22s var(--ease)}
+.post-back-btn svg {display:block;width:22px;height:22px}
+.post-back-btn:hover {border-color:#edda93;background:#1b3328;color:#f4f3e9;transform:translateX(-2px)}
+.post-back-btn:focus-visible {outline:3px solid #edda93;outline-offset:2px;border-color:#edda93;color:#f4f3e9}
+@media(max-width:720px){
+  .post-title-row {gap:9px}
+  .post-back-btn {width:40px;height:40px;margin-top:.12em}
+  .post-back-btn svg {width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){.post-back-btn:hover {transform:none}}
+
 /* 긴 제목 대응 — 키워드가 들어간 제목도 두 줄 안에서 읽히도록 */
 .post-page .article-head h1 {max-width:32ch;font-size:clamp(1.72rem,3.6vw,2.95rem);letter-spacing:-.055em;line-height:1.22}
 
