@@ -167,6 +167,7 @@
 .post-faq .qa p {margin:8px 0 0;color:#c5d6cb;font-size:clamp(.93rem,1.45vw,1rem);line-height:1.78;word-break:keep-all}
 
 /* 본문 소제목(h3) — 해지 전 확인 단계처럼 문단 안에서 위계를 나눌 때 */
-.post-page .article-section h3 {margin:1.3em 0 .55em;color:#f0da91;font-size:clamp(1rem,1.6vw,1.1rem);font-weight:760;line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
-.post-page .article-section h3:first-of-type {margin-top:1em}
-.post-page .article-section strong {color:#f4f3e9;font-weight:760}
+.post-page .article-section h3 {margin:1.75em 0 .6em;color:#f0da91;font-size:clamp(1.06rem,1.8vw,1.22rem);font-weight:770;line-height:1.55;letter-spacing:-.025em;word-break:keep-all}
+.post-page .article-section h3:first-of-type {margin-top:1.15em}
+.post-page .article-section p + h3 {margin-top:1.85em}
+.post-page .article-section strong {color:#f0da91;font-weight:780}
